@@ -14,47 +14,47 @@ public class AssemblerTest {
 
 	@Test
 	public void testUB8830Rom() throws IOException {
-		assembleFileBinaryAscii(Path.of("src/main/examples/ub8830rom.asm"));
+		assembleFileBinaryAscii(Path.of("examples/ub8830rom.asm"));
 	}
 
 	@Test
 	public void test2k() throws IOException {
-		assembleFileBinaryAscii(Path.of("src/main/examples/2k-1988.asm"));
+		assembleFileBinaryAscii(Path.of("examples/2k-1988.asm"));
 	}
 
 	@Test
 	public void test4k() throws IOException {
-		assembleFileBinaryAscii(Path.of("src/main/examples/4k-1988.asm"));
+		assembleFileBinaryAscii(Path.of("examples/4k-1988.asm"));
 	}
 
 	@Test
 	public void testES23() throws IOException {
-		assembleFileBinaryAscii(Path.of("src/main/examples/es2.3.asm"));
+		assembleFileBinaryAscii(Path.of("examples/es2.3.asm"));
 	}
 
 	@Test
 	public void testES40() throws IOException {
-		assembleFileBinaryAscii(Path.of("src/main/examples/es4.0.asm"));
+		assembleFileBinaryAscii(Path.of("examples/es4.0.asm"));
 	}
 
 	@Test
 	public void testES45() throws IOException {
-		assembleFileBinaryAscii(Path.of("src/main/examples/es4.5.asm"));
+		assembleFileBinaryAscii(Path.of("examples/es4.5.asm"));
 	}
 
 	@Test
 	public void testVideo() throws IOException {
-		assembleFileBinaryAscii(Path.of("src/main/examples/video.asm"));
+		assembleFileBinaryAscii(Path.of("examples/video.asm"));
 	}
 
 	@Test
 	public void testForth() throws IOException {
-		assembleFileBinaryAscii(Path.of("src/main/examples/forth.asm"));
+		assembleFileBinaryAscii(Path.of("examples/forth.asm"));
 	}
 
 	@Test
 	public void testAsDis() throws IOException {
-		assembleFileBinaryAscii(Path.of("src/main/examples/asdis.asm"));
+		assembleFileBinaryAscii(Path.of("examples/asdis.asm"));
 	}
 
 	@Test
