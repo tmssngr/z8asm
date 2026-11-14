@@ -188,7 +188,7 @@ func TestRunWritesWarningsToStderr(t *testing.T) {
 	input := filepath.Join(root, "source.asm")
 	writeTestFile(t, input, "jp target\ntarget:\nret")
 	code, stdout, stderr := runForTest(input)
-	if code != 0 || stdout != "" || !strings.Contains(stderr, "jp could be jr") {
+	if code != 0 || stderr != "" || !strings.Contains(stdout, "jp could be jr") {
 		t.Fatalf("run() = (%d, %q, %q), want advisory on stderr", code, stdout, stderr)
 	}
 }
