@@ -2,6 +2,3 @@
 *.exe
 
 !.git*
-
-# Maven build output
-target/
