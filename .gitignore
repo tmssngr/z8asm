@@ -1,4 +1,5 @@
 .*
 *.exe
+/z8asm
 
 !.git*
