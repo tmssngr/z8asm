@@ -146,6 +146,71 @@ public class LexerTest {
 	}
 
 	@Test
+	public void testInvalidBinaryNumber() {
+		new LexerTester("0b12") {
+			@Override
+			protected void test() {
+				assertInvalidTokenException("Invalid number", 0, 0);
+			}
+		}.test();
+	}
+
+	@Test
+	public void testInvalidCharEscape() {
+		new LexerTester(".data \"\\x\"") {
+			@Override
+			protected void test() {
+				nextType(TokenType.DATA, ".data", 0, 0);
+				assertInvalidTokenException("Invalid char escape", 0, 7);
+			}
+		}.test();
+	}
+
+	@Test
+	public void testLengthStringLimit() {
+		final String longestValue = "x".repeat(255);
+		new LexerTester("L\"" + longestValue + "\"") {
+			@Override
+			protected void test() {
+				nextType(TokenType.LENGTH_STRING, longestValue, 0, 0);
+				nextEof(0, 258);
+			}
+		}.test();
+
+		new LexerTester("L\"" + "x".repeat(256) + "\"") {
+			@Override
+			protected void test() {
+				assertInvalidTokenException("A length-string only can be up to 255 characters long", 0, 0);
+			}
+		}.test();
+	}
+
+	@Test
+	public void testCrLf() {
+		new LexerTester("a\r\nb") {
+			@Override
+			protected void test() {
+				nextType(TokenType.IDENTIFIER, "a", 0, 0);
+				nextLineBreak("\r\n", 0, 1);
+				nextType(TokenType.IDENTIFIER, "b", 1, 0);
+				nextEof(1, 1);
+			}
+		}.test();
+	}
+
+	@Test
+	public void testSupplementaryUnicodeColumnPositions() {
+		new LexerTester("𐐀 nop") {
+			@Override
+			protected void test() {
+				nextType(TokenType.IDENTIFIER, "𐐀", 0, 0);
+				nextType(TokenType.NOP, "nop", 0, 3);
+				nextEof(0, 6);
+			}
+		}.test();
+	}
+
+	@Test
 	public void testComments() {
 		new LexerTester("""
 				                // line
@@ -161,6 +226,7 @@ public class LexerTest {
 				nextType(TokenType.IDENTIFIER, "foo", 2, 0);
 				nextType(TokenType.COMMENT, "/* bar\nbazz* / */", 2, 4);
 				nextType(TokenType.IDENTIFIER, "blupp", 3, 11);
+				nextEof(3, 16);
 			}
 		}.test();
 	}
