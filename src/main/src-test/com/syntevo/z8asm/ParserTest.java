@@ -7,6 +7,7 @@ import org.junit.*;
 
 import static com.syntevo.z8asm.Command.*;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
 
 /**
  * @author Thomas Singer
@@ -136,6 +137,12 @@ public class ParserTest {
 				               .data %46 %16 %40 %50
 				               .data %60 " \\0" FOO
 				               """);
+		assertCommands(List.of(
+				new Content(0),
+				new Content(0x41)
+		), """
+				               .data L"" "A"
+				               """);
 	}
 
 	@Test
@@ -162,6 +169,16 @@ public class ParserTest {
 				               	   .data %22
 				               	 .end
 				               .end""");
+	}
+
+	@Test
+	public void testRejectsLabelsInsideRepeat() {
+		try {
+			new Parser(new Lexer(".repeat 2\nlabel:\nnop\n.end")).parse();
+			fail("A label inside a .repeat block was accepted");
+		}
+		catch (SyntaxException ignored) {
+		}
 	}
 
 	@Test

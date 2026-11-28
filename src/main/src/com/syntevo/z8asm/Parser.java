@@ -203,8 +203,11 @@ public final class Parser {
 			}
 			else if (token.type() == TokenType.LENGTH_STRING) {
 				final String text = consumeText();
-				commands.add(new Content(text.length()));
-				appendString(text, commands);
+				final int length = text.length();
+				commands.add(new Content(length));
+				if (length > 0) {
+					appendString(text, commands);
+				}
 			}
 			else {
 				throw new SyntaxException("unsupported constant", token.location());
