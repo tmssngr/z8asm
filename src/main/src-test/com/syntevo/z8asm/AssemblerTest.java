@@ -285,6 +285,27 @@ public class AssemblerTest {
 				                                     """));
 	}
 
+	@Test
+	public void testLabelListingAndOrigin() throws IOException {
+		final List<Command> commands = new Parser(new Lexer("""
+				.org %0800
+				start:
+				nop
+				next:
+				ret
+				""")).parse();
+		final Assembler assembler = Assembler.assemble(commands, warning -> {});
+		Assert.assertEquals(0x0800, assembler.org());
+
+		final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+		Output.create(assembler.commands()).write(bytes);
+		Assert.assertArrayEquals(new byte[] {(byte)0xff, (byte)0xaf}, bytes.toByteArray());
+
+		final StringWriter labels = new StringWriter();
+		assembler.writeLabels(labels);
+		Assert.assertEquals("0800 start\n0801 next\n", labels.toString());
+	}
+
 	private static void assembleFileBinaryAscii(Path file) throws IOException {
 		final Assembler assembler = assemble(file);
 		final List<Command> commands = assembler.commands();
