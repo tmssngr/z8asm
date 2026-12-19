@@ -1,22 +1,23 @@
 # Z8ASM
 
-Z8ASM is a small assembler for the Zilog Z8 processor. It reads assembly source and can write a raw binary, a hexadecimal listing, and a file containing global labels.
-
-The command-line entry point is [Main](src/main/src/Main.java).
+Z8ASM is a small assembler for the Zilog Z8 processor.
 
 ## Building and running
 
-Java 21 or newer is required. Build with the Maven wrapper:
+Go 1.25.1 or newer is required.
+Build the executable with:
 
 ```sh
-./mvnw compile
+go build -o z8asm ./cmd/z8asm
 ```
 
-On Windows, use `mvnw.cmd compile`. Then invoke the assembler with:
+Then invoke the assembler with:
 
 ```sh
-java -cp target/classes Main [options] <input.asm> [...]
+./z8asm [options] <input.asm> [...]
 ```
+
+On Windows, build with `go build -o z8asm.exe ./cmd/z8asm` and run `z8asm.exe [options] <input.asm> [...]`.
 
 Multiple input files are assembled independently.
 
@@ -168,3 +169,8 @@ call routine
 ## Examples
 
 See [examples](examples/) for complete assembly sources and their expected binary/listing artifacts, including ROM and video ROM sources for the JU+TE computer.
+
+## PS
+
+Initially, this project was written in Java, then - with AI help - converted to Go.
+The Java part you can find in the `java` branch of this repository.
