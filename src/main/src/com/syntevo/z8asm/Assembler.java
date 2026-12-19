@@ -59,6 +59,9 @@ public record Assembler(@NotNull List<Command> commands, @NotNull Map<String, In
 			if (isFirst) {
 				isFirst = false;
 				if (cmd instanceof Command.Org c) {
+					if (c.org() < 0 || c.org() > 0xffff) {
+						throw new SyntaxException("origin is outside the 16-bit address space", c.location());
+					}
 					org = c.org();
 					pc = org;
 					continue;
@@ -77,6 +80,10 @@ public record Assembler(@NotNull List<Command> commands, @NotNull Map<String, In
 			case Command.LazyContent2 ignored -> pc += 2;
 			case Command.LazyContent3 ignored -> pc += 3;
 			case Command.Org o -> throw new SyntaxException(".org is only allowed before any content or label", o.location());
+			}
+
+			if (pc < 0 || pc > 0x10000) {
+				throw new IllegalStateException("assembled image exceeds the 16-bit address space");
 			}
 		}
 		labels.finishedInitialization();

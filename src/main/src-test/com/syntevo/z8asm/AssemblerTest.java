@@ -306,6 +306,18 @@ public class AssemblerTest {
 		Assert.assertEquals("0800 start\n0801 next\n", labels.toString());
 	}
 
+	@Test
+	public void testRejectsAddressOverflow() {
+		for (String source : new String[]{".org %10000\nnop", ".org %ffff\n.data %00 %00"}) {
+			try {
+				assembleAsString(source);
+				Assert.fail("out-of-range program was accepted:\n" + source);
+			}
+			catch (RuntimeException ignored) {
+			}
+		}
+	}
+
 	private static void assembleFileBinaryAscii(Path file) throws IOException {
 		final Assembler assembler = assemble(file);
 		final List<Command> commands = assembler.commands();
