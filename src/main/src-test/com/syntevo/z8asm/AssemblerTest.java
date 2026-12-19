@@ -58,6 +58,11 @@ public class AssemblerTest {
 	}
 
 	@Test
+	public void testOthello() throws IOException {
+		assembleFileBinaryAscii(Path.of("examples/othello.asm"));
+	}
+
+	@Test
 	public void testAlgorithms() throws IOException {
 		assembleFileBinary(Path.of("examples/algorithms.asm"));
 	}
