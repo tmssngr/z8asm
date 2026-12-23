@@ -467,17 +467,17 @@ public final class Lexer {
 		}
 	}
 
+	private void consumeAppend(int chr, StringBuilder buffer) {
+		append(chr, buffer);
+		consume();
+	}
+
 	private static boolean isWhitespace(int chr) {
 		return chr == ' ' || chr == '\t';
 	}
 
 	private static boolean isLineBreak(int chr) {
 		return chr == '\r' || chr == '\n';
-	}
-
-	private void consumeAppend(int chr, StringBuilder buffer) {
-		append(chr, buffer);
-		consume();
 	}
 
 	private static void append(int chr, StringBuilder buffer) {
