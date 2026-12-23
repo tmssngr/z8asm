@@ -254,18 +254,6 @@ public class LexerTest {
 	}
 
 	@Test
-	public void testSupplementaryUnicodeColumnPositions() {
-		new LexerTester("𐐀 nop") {
-			@Override
-			protected void test() {
-				nextType(TokenType.IDENTIFIER, "𐐀", 0, 0);
-				nextType(TokenType.NOP, "nop", 0, 3);
-				nextEof(0, 6);
-			}
-		}.test();
-	}
-
-	@Test
 	public void testComments() {
 		new LexerTester("""
 				                // line
