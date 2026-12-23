@@ -114,6 +114,14 @@ public final class Lexer {
 			return new Token(TokenType.EQUAL, "", 0, 0, location);
 		}
 
+		if (chr != '.'
+		    && chr != '%'
+		    && chr != '_'
+		    && !isLetter(chr)
+		    && !isDigit(chr)) {
+			throw new InvalidTokenException("Unexpected char: " + (char)chr, location);
+		}
+
 		final StringBuilder buffer = new StringBuilder();
 		append(chr, buffer);
 		while (true) {
@@ -131,13 +139,7 @@ public final class Lexer {
 				}
 				break;
 			}
-			if (chr2 == ','
-			    || chr2 == ';'
-			    || chr2 == '('
-			    || chr2 == ')'
-			    || chr2 == '#'
-			    || chr2 == '='
-			    || isWhitespace(chr2) || isLineBreak(chr2)) {
+			if (!isIdentifierChar(chr2)) {
 				break;
 			}
 
@@ -146,9 +148,13 @@ public final class Lexer {
 
 		final String text = buffer.toString();
 		if (text.length() > 1) {
-			if (text.endsWith(":")) {
-				final String label = buffer.substring(0, text.length() - 1);
-				return new Token(TokenType.LABEL, label, 0, 0, location);
+			if (!isEmpty()) {
+				final int chr2 = getChr();
+				if (chr2 == ':') {
+					consume();
+					final String label = buffer.toString();
+					return new Token(TokenType.LABEL, label, 0, 0, location);
+				}
 			}
 
 			Token token = detectWorkRegister(text, "rr", TokenType.WORK_REGISTER_PAIR, location);
@@ -272,7 +278,7 @@ public final class Lexer {
 			final String possibleNumberString = text.substring(1);
 			try {
 				final int intValue = Integer.parseInt(possibleNumberString,
-				                            16);
+				                                      16);
 				final int size = possibleNumberString.length() <= 2 ? 1 : 2;
 				return new Token(TokenType.INT_LITERAL, "", intValue, size, location);
 			}
@@ -478,6 +484,21 @@ public final class Lexer {
 
 	private static boolean isLineBreak(int chr) {
 		return chr == '\r' || chr == '\n';
+	}
+
+	private static boolean isIdentifierChar(int chr) {
+		return chr == '_'
+		       || isLetter(chr)
+		       || isDigit(chr);
+	}
+
+	private static boolean isDigit(int chr) {
+		return chr >= '0' && chr <= '9';
+	}
+
+	private static boolean isLetter(int chr) {
+		return (chr >= 'A' && chr <= 'Z')
+		       || (chr >= 'a' && chr <= 'z');
 	}
 
 	private static void append(int chr, StringBuilder buffer) {

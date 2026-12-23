@@ -195,7 +195,8 @@ public class LexerTest {
 		new LexerTester("foo-bar") {
 			@Override
 			protected void test() {
-				nextType(TokenType.IDENTIFIER, "foo-bar", 0, 0);
+				nextType(TokenType.IDENTIFIER, "foo", 0, 0);
+				assertInvalidTokenException("Unexpected char: -", 0, 3);
 			}
 		}.test();
 	}
