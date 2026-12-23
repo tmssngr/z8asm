@@ -157,7 +157,7 @@ public final class Parser {
 			throw new SyntaxException("Duplicate definition of " + name, token.location());
 		}
 
-		if (!"=".equals(consumeIdentifier())) {
+		if (!consumeIf(TokenType.EQUAL)) {
 			throw new SyntaxException("Expected =", token.location());
 		}
 

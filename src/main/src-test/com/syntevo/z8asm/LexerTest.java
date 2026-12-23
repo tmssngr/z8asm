@@ -162,7 +162,7 @@ public class LexerTest {
 			protected void test() {
 				nextType(TokenType.CONST, ".const", 0, 0);
 				nextType(TokenType.IDENTIFIER, "FOO", 0, 7);
-				nextType(TokenType.IDENTIFIER, "=", 0, 11);
+				nextType(TokenType.EQUAL, "", 0, 11);
 				nextIntValue(0x62, 1, 0, 13);
 				nextEof(0, 16);
 			}
@@ -172,7 +172,9 @@ public class LexerTest {
 			@Override
 			protected void test() {
 				nextType(TokenType.CONST, ".const", 0, 0);
-				nextType(TokenType.IDENTIFIER, "FOO=%62", 0, 7);
+				nextType(TokenType.IDENTIFIER, "FOO", 0, 7);
+				nextType(TokenType.EQUAL, "", 0, 10);
+				nextIntValue(0x62, 1, 0, 11);
 				nextEof(0, 14);
 			}
 		}.test();
@@ -180,7 +182,9 @@ public class LexerTest {
 		new LexerTester("FOO=bar") {
 			@Override
 			protected void test() {
-				nextType(TokenType.IDENTIFIER, "FOO=bar", 0, 0);
+				nextType(TokenType.IDENTIFIER, "FOO", 0, 0);
+				nextType(TokenType.EQUAL, "", 0, 3);
+				nextType(TokenType.IDENTIFIER, "bar", 0, 4);
 				nextEof(0, 7);
 			}
 		}.test();

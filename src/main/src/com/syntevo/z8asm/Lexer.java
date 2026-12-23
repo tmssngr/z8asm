@@ -109,6 +109,10 @@ public final class Lexer {
 			final int intValue = text.charAt(0);
 			return new Token(TokenType.INT_LITERAL, "", intValue, 1, location);
 		}
+		if (chr == '=') {
+			consume();
+			return new Token(TokenType.EQUAL, "", 0, 0, location);
+		}
 
 		final StringBuilder buffer = new StringBuilder();
 		append(chr, buffer);
@@ -132,6 +136,7 @@ public final class Lexer {
 			    || chr2 == '('
 			    || chr2 == ')'
 			    || chr2 == '#'
+			    || chr2 == '='
 			    || isWhitespace(chr2) || isLineBreak(chr2)) {
 				break;
 			}
