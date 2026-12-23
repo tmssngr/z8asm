@@ -146,6 +146,57 @@ public class LexerTest {
 	}
 
 	@Test
+	public void testLabelsAndConstants() {
+		new LexerTester("ld:\n.loop:") {
+			@Override
+			protected void test() {
+				nextLabel("ld", 0, 0);
+				nextLineBreak("\n", 0, 3);
+				nextLabel(".loop", 1, 0);
+				nextEof(1, 6);
+			}
+		}.test();
+
+		new LexerTester(".const FOO = %62") {
+			@Override
+			protected void test() {
+				nextType(TokenType.CONST, ".const", 0, 0);
+				nextType(TokenType.IDENTIFIER, "FOO", 0, 7);
+				nextType(TokenType.IDENTIFIER, "=", 0, 11);
+				nextIntValue(0x62, 1, 0, 13);
+				nextEof(0, 16);
+			}
+		}.test();
+
+		new LexerTester(".const FOO=%62") {
+			@Override
+			protected void test() {
+				nextType(TokenType.CONST, ".const", 0, 0);
+				nextType(TokenType.IDENTIFIER, "FOO=%62", 0, 7);
+				nextEof(0, 14);
+			}
+		}.test();
+
+		new LexerTester("FOO=bar") {
+			@Override
+			protected void test() {
+				nextType(TokenType.IDENTIFIER, "FOO=bar", 0, 0);
+				nextEof(0, 7);
+			}
+		}.test();
+	}
+
+	@Test
+	public void testInvalidIdentifier() {
+		new LexerTester("foo-bar") {
+			@Override
+			protected void test() {
+				nextType(TokenType.IDENTIFIER, "foo-bar", 0, 0);
+			}
+		}.test();
+	}
+
+	@Test
 	public void testInvalidBinaryNumber() {
 		new LexerTester("0b12") {
 			@Override
