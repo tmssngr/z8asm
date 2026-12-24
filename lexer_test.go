@@ -87,6 +87,14 @@ func TestLexerLegacyBasic(t *testing.T) {
 		{TokenEOF, "", 0, 0, 0, 14},
 	})
 
+	assertTokens(t, "jr   eq, printCell_Pu8_Pi16_Pi16.no_critical_edge_10", []tokenExpectation{
+		{TokenJR, "jr", 0, 0, 0, 0},
+		{TokenIdentifier, "eq", 0, 0, 0, 5},
+		{TokenComma, "", 0, 0, 0, 7},
+		{TokenIdentifier, "printCell_Pu8_Pi16_Pi16.no_critical_edge_10", 0, 0, 0, 9},
+		{TokenEOF, "", 0, 0, 0, 52},
+	})
+
 	assertInvalidTokenError(t, lexAndCheckTokens(t, "foo-bar", []tokenExpectation{
 		{TokenIdentifier, "foo", 0, 0, 0, 0},
 	}), "unexpected char -", 0, 3)

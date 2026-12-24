@@ -115,7 +115,8 @@ func (l *Lexer) Next() (Token, error) {
 			}
 			break
 		}
-		if !isIdentifierChar(ch) {
+		if !isIdentifierChar(ch) &&
+		    ch != '.' {
 			break
 		}
 		word.WriteRune(ch)
