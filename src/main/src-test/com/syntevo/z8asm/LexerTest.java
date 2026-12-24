@@ -179,6 +179,17 @@ public class LexerTest {
 			}
 		}.test();
 
+		new LexerTester("jr   eq, printCell_Pu8_Pi16_Pi16.no_critical_edge_10") {
+			@Override
+			protected void test() {
+				nextType(TokenType.JR, "jr", 0, 0);
+				nextType(TokenType.IDENTIFIER, "eq", 0, 5);
+				nextType(TokenType.COMMA, "", 0, 7);
+				nextType(TokenType.IDENTIFIER, "printCell_Pu8_Pi16_Pi16.no_critical_edge_10", 0, 9);
+				nextEof(0, 52);
+			}
+		}.test();
+
 		new LexerTester("FOO=bar") {
 			@Override
 			protected void test() {

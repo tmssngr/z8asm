@@ -139,7 +139,8 @@ public final class Lexer {
 				}
 				break;
 			}
-			if (!isIdentifierChar(chr2)) {
+			if (!isIdentifierChar(chr2)
+			    && chr2 != '.') {
 				break;
 			}
 
